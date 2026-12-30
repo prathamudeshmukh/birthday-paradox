@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="lavish-design" content="off">
+<title>What are the chances? · Chance Studies</title>
+<style>
+*{box-sizing:border-box}html{--ink:#20232a;--blue:#2559c4;--red:#cc401e;--paper:#fbf8ef;--line:#dad7cc;background:var(--paper);color:var(--ink);scroll-behavior:smooth}
+body{margin:0;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}h1,h2,h3,p,figure{margin:0}h1,h2,h3,.serif,output,strong{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.05;letter-spacing:-.045em}
+header,nav,.row,.actions,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{position:sticky;top:0;z-index:8;background:var(--paper);height:60px;padding:0 5%;border-bottom:1px solid var(--line)}
+.brand{font:bold 21px Georgia;letter-spacing:-1px;display:flex;gap:10px;align-items:center}a{color:inherit;text-decoration:none}nav{gap:4px}nav a{width:27px;height:34px;display:grid;align-items:center}nav a:before{content:'';height:3px;background:var(--line)}nav a.on:before{background:var(--blue)}
+small,.label,#chapter{font:600 11px/1.5 'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase}#chapter{margin-right:12px}
+section,footer{border-bottom:1px solid var(--line);scroll-margin-top:59px;padding:100px 5%}
+#guess{text-align:center;padding:0 4% 40px}.intro{min-height:calc(100svh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 0;gap:clamp(15px,2.6vh,36px)}
+h1{font-size:clamp(46px,6.4vw,102px);letter-spacing:-.06em}h1 i,.blue,.label,output{color:var(--blue)}.sub{margin-top:10px;color:#53534f}.red,.hit{color:var(--red)}
+#faces{width:min(100%, 83vh,760px);display:grid;grid-template-columns:repeat(8,1fr);gap:2px 1.4%;margin:5px auto 10px}
+.face{display:block;width:100%;overflow:visible;transition:transform .28s}.face:hover{transform:translateY(-5px) rotate(-4deg)}#faces svg:nth-child(n+9):nth-child(-n+15){transform:translateX(57%)}#faces svg:nth-child(16){grid-column:1}
+h3{font-size:clamp(23px,2.25vw,36px);letter-spacing:-.03em}
+.control{width:min(440px,100%);margin:0 auto}.scale{position:relative;margin:12px 10px 0}.scale .row{margin:0 -10px;color:#62635e;font-size:12px;font-variant-numeric:tabular-nums}
+input{display:block;width:100%;margin:0;height:26px;accent-color:var(--blue);cursor:pointer}input[type=range]{appearance:none;background:transparent}input::-webkit-slider-runnable-track{height:5px;background:linear-gradient(to right,var(--blue) var(--fill),#deddd4 var(--fill));border-radius:6px}input::-webkit-slider-thumb{appearance:none;width:20px;height:20px;background:var(--blue);border-radius:50%;margin-top:-8px;box-shadow:0 0 0 3px var(--paper)}
+button,.btn{line-height:1.25;font-family:inherit;font-size:15px;font-weight:600;padding:14px 23px;border:1px solid var(--ink);background:transparent;color:inherit;border-radius:50px;cursor:pointer;transition:.2s;display:inline-block}
+.primary,button:hover,button[aria-pressed=true]{background:var(--ink);color:white}.primary:hover{background:var(--blue);border-color:var(--blue)}button:disabled{opacity:.45;cursor:default}output{font-size:32px}#reveal{margin-top:16px;min-width:210px}#truth{position:absolute;top:0;height:26px;width:3px;background:var(--red);left:0;opacity:0;transition:1s;pointer-events:none}#truth.show{left:50.73%;opacity:1}
+#answer{scroll-margin-top:85px;padding:40px 0 70px}#answer p{margin-top:20px}
+.wrap{margin:auto;width:min(100%,1160px);display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.25fr);align-items:center;gap:7%}
+h2{font-size:clamp(44px,5vw,78px);margin:14px 0 24px}article p{margin:16px 0}figure{text-align:center;min-width:0}strong{font-size:clamp(42px,5vw,74px);display:block}.actions{justify-content:flex-start;flex-wrap:wrap;margin:20px 0}.note,figcaption,details{font-size:14px;color:#595953;line-height:1.5}
+.range{margin:26px 0 14px}.range .row{margin-bottom:8px}
+#people{display:flex;justify-content:center;flex-wrap:wrap;margin:0 auto 20px;max-width:560px}
+#people button{border:0;background:none;width:8.3%;padding:2px;border-radius:0;color:var(--ink)}#people.dense button{width:5.55%}
+.calendar{display:grid;grid-template-columns:repeat(31,1fr);gap:3px;max-width:560px;margin:auto}
+.day{aspect-ratio:1;background:#e3e0d6;border-radius:2px}.used{background:var(--blue)}.shared{background:var(--red)}.lit{outline:2px solid var(--ink);outline-offset:1px;z-index:1}#dayInfo{min-height:48px;margin-top:16px}
+#pairs{height:165vh;padding-block:0}.sticky{position:sticky;top:60px;min-height:calc(100svh - 60px);padding:32px 0}
+canvas{display:block;width:100%;height:auto}#ring{position:relative;max-width:min(61vh,550px);margin:auto}
+#avatars{position:absolute;inset:0;pointer-events:none}
+#avatars svg{position:absolute;width:11%;transform:translate(-50%,-50%);background:var(--paper);border-radius:50%}
+#ring.enter #avatars svg{animation:fadeOut .62s .65s both}
+#ring.enter #net{animation:fadeIn .85s .6s both}
+@keyframes fadeOut{to{opacity:0;transform:translate(-50%,-50%) scale(.3)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}.stats{display:flex;justify-content:space-around;margin:20px 0 10px}.stats strong{font-size:clamp(36px,4vw,60px)}.stats small{display:block;margin-top:7px}
+#safe .used{background:#77766d}#safe .free{background:#94b3eb}.bar{display:flex;background:var(--red);height:22px;margin:24px 0 8px;border-radius:3px;overflow:hidden}.bar div{background:var(--blue);transition:width .25s}summary{cursor:pointer;color:var(--blue);font-weight:600;border-top:1px solid var(--line);padding-top:15px}summary:after{content:'+'}details[open] summary:after{content:'−'}
+#rooms{width:min(100%,400px);margin:auto}#graph{margin:auto;max-width:490px}.legend{font-size:13px;margin-top:10px}.legend span{margin:0 6px}
+footer{text-align:center;max-width:1050px;margin:auto;border:0}#curve{cursor:crosshair;touch-action:pan-y}footer .actions{justify-content:center}footer p{margin:20px auto;max-width:640px}
+[hidden]{display:none!important}
+@media(max-width:800px){header{height:50px}.brand{font-size:18px}nav a{width:16px}#chapter{margin-right:4px}section,footer{padding:65px 6%}.wrap{grid-template-columns:1fr;gap:30px;max-width:570px}.intro{min-height:calc(100svh - 50px)}#pairs{height:auto;padding-block:60px}.sticky{position:static;padding:0}.calendar{gap:2px}body{font-size:16px}#ring{max-width:410px}#faces{max-width:530px}}
+@media(max-width:540px){#faces{grid-template-columns:repeat(6,1fr);gap:4px 1%}#faces svg:nth-child(n+9):nth-child(-n+15){transform:none}#faces svg:nth-child(16){grid-column:auto}#faces svg:nth-child(n+19){transform:translateX(54%)}h1{font-size:11vw}.intro{gap:23px}.sub{font-size:15px}button{padding:12px 16px;font-size:14px}.day{border-radius:1px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body>
+<header><a class="brand" href="#guess"><svg width="26" height="26" viewBox="-14 -14 28 28" id="sun"></svg>Chance Studies</a><nav aria-label="Chapters"><span id="chapter">01 / 05</span></nav></header>
+<main>
+<section id="guess"><div class="intro">
+<div><h1>What are the <i>chances?</i></h1><p class="sub">Imagine you’re in a room with 22 other people.</p></div>
+<div id="faces" aria-label="23 people" role="img"></div>
+<h3>How likely is it that at least two people share a birthday?</h3>
+<div class="control"><div class="scale"><input aria-label="Your guess in percent" id="estimate" type="range" min="0" max="100" value="30"><div id="truth"></div><div class="row"><span>0%</span><span>Your guess &nbsp; <output id="guessed">30%</output></span><span>100%</span></div></div>
+<button class="primary" id="reveal">Reveal the answer &nbsp; →</button></div></div>
+<div id="answer" hidden><div class="label">The birthday paradox</div><strong class="red">50.73%</strong><p id="difference"></p><p class="serif" style="font-size:32px">Just 23 people. Better odds than heads on a fair coin.</p><a class="btn" href="#room" style="margin-top:25px">See why ↓</a></div></section>
+<section id="room"><div class="wrap"><article>
+<div class="label">02 / Fill the room</div><h2>One day in 365.</h2>
+<p>Each person gets a random birthday. A blue square marks an occupied day. When someone lands on it again, the square and their shirts turn <span class="red">vermilion</span>.</p>
+<div id="roomSlider"></div><div class="actions"><button id="add">+ One person</button><button id="shuffle" class="primary">New birthdays ↻</button></div>
+<p id="result" aria-live="polite"></p><p class="note">Each row is a month, from January to December. Select a person or a day to see who shares it.</p>
+</article><figure><div id="people"></div><div id="dates" class="calendar"></div><figcaption id="dayInfo"></figcaption></figure></div></section>
+<section id="pairs"><div class="wrap sticky"><article><div class="label">03 / The hidden pairs</div><h2>Whose birthday?</h2>
+<p>Look at the dot at the top. That’s you. With 22 other people, you get 22 chances to find your birthday.</p><p>But everyone else can match each other, too. Each new arrival adds a line to every person already here.</p>
+<div class="actions"><button id="mine">You & anyone</button><button id="any">Any two people</button></div>
+<div id="pairSlider"></div><p class="note" id="pairText"></p>
+</article><figure><div id="ring"><div id="avatars"></div><canvas id="net" width="1100" height="1100" aria-label="Lines between possible birthday pairs"></canvas></div><div class="stats"><div><strong id="connections"></strong><small>Possible pairs</small></div><div><strong class="red" id="odds"></strong><small>Chance of a match</small></div></div></figure></div></section>
+<section id="math"><div class="wrap"><article><div class="label">04 / Work backwards</div><h2>What if nobody matches?</h2>
+<p>Suppose every birthday so far is different. Each arrival has one fewer day to choose from to keep that streak alive.</p>
+<div id="mathSlider"></div><button id="play">▶ Add 23 people one by one</button><p id="choices"></p>
+<p>To keep the streak, <em>every</em> arrival must miss. Multiply those chances together, then take what’s left.</p>
+<details><summary>Follow the multiplication</summary><p id="formula"></p><p>For n people, multiply (365 − k) / 365 for k from 0 to n − 1. Subtract that product from 1 to get the chance of at least one match.</p></details></article>
+<figure><div id="safe" class="calendar"></div><figcaption id="available" style="margin-top:14px"></figcaption>
+<div class="bar"><div id="survive"></div></div><div class="row"><small class="blue">All different</small><small class="red">At least one match</small></div><div class="row"><strong class="blue" id="unique"></strong><strong class="red" id="matched"></strong></div></figure></div></section>
+<section id="experiment"><div class="wrap"><article><div class="label">05 / A million rooms</div><h2>Try it again.<br>And again.</h2>
+<p>Each tiny square starts as one room. A shared birthday turns it <span class="red">vermilion</span>. A room with all different birthdays stays <span class="blue">blue</span>.</p>
+<div id="simSlider"></div><div class="actions"><button class="primary" id="run">Run 100</button><button id="more">Run 10,000</button><button id="million">Run 1 million</button></div>
+<p id="counts" aria-live="polite"></p><p class="note">Watch the running percentage. A few rooms can give a wild result. With more rooms, the swings usually get smaller.</p>
+</article><figure><canvas id="rooms" width="500" height="500" aria-label="Simulated rooms"></canvas><figcaption id="zoom"></figcaption><div class="stats"><div><strong class="red" id="observed"></strong><small>Observed</small></div><div><strong id="expected"></strong><small>Theoretical</small></div></div><canvas id="graph" width="900" height="220" aria-label="Running match rate and theoretical probability"></canvas><figcaption>Running percentage over time · dashed line shows theory</figcaption></figure></div></section>
+</main>
+<footer><div class="label">The birthday paradox</div><h2>How many would it take?</h2><p>Double the room from 23 to 46 and the number of pairs more than quadruples, from 253 to 1,035. That’s why the odds climb so quickly.</p>
+<canvas id="curve" width="1600" height="620" aria-label="Probability of any match rises with group size"></canvas><div id="curveSlider" class="control"></div><div class="actions" id="milestones"></div>
+<p class="note">This model gives each person an independent, equally likely choice of 365 days. We ignore birth years, seasonal patterns and February 29.</p><a href="#guess" class="blue">Back to the beginning ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id), list=(n,f)=>Array.from({length:n},(_,i)=>f(i)),pct=p=>(p*100).toFixed(2)+'%',fmt=n=>n.toLocaleString('en-US'),blue='#2559c4',red='#cc401e',ink='#20232a',paper='#fbf8ef',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+function prob(n){let q=1;for(let i=1;i<n;i++)q*=1-i/365;return 1-q}
+$('sun').innerHTML=list(12,i=>'<path transform="rotate('+i*30+')" d="M0 0V13" stroke="'+blue+'" stroke-width="3.1"/>').join('')
+const sections=[...document.querySelectorAll('section')]
+sections.forEach((s,i)=>document.querySelector('nav').insertAdjacentHTML('beforeend','<a href="#'+s.id+'" aria-label="'+['Guess','Fill the room','Pairs','Work backwards','Experiment'][i]+'"></a>'))
+function portrait(i,match=false){
+const skin=['#f8c19c','#b66b46','#ffdbbc','#e09768','#8f5138','#ffd0ac','#edab83'][(i*3+Math.floor(i/5))%7],hair=i%7===3?'#93472c':i%8===5?'#604336':'#24252a',shirt=match?red:[blue,'#91b6ee','#fcf6e6','#37466a','#507bd3'][i%5],style=[0,1,2,3,4,5,6,7,3,6,5,1,0,4,7,2,0,4,6,5,3,1,7][i%23],glasses=[2,5,8,14,17,22].includes(i%23),x=i%3-1
+const bangs=['M20 24Q15 5 30 7Q47 -2 51 16L49 25Q44 23 42 14Q35 23 20 21Z','M19 26Q12 6 33 6Q55 5 49 29L43 17Q37 23 23 18Z','M20 22Q15 14 21 12Q20 5 27 7Q31 0 37 6Q46 2 47 10Q56 12 49 23L45 18Q39 20 34 15Q29 20 23 17Z','M19 28Q12 4 35 5Q56 4 48 29Q40 23 33 12Q31 21 19 28Z','M20 26Q14 7 33 8Q53 6 49 26L45 18L25 17Z','M19 26Q15 7 34 8Q53 6 49 27L44 19L42 13L40 20L23 19Z','M19 25Q16 6 33 7Q54 6 49 25L46 19Q29 8 22 20Z','M19 24Q10 10 23 10Q24 1 32 6Q38 0 44 8Q55 7 49 24L44 18Q37 21 32 16Q24 21 22 18Z'][style]
+return `<svg class="face" viewBox="0 0 68 66" aria-hidden="true"><g stroke="#22242a" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(${x*4} 34 35)" fill="${hair}">
+${[1,3,5].includes(style)?'<path d="M14 49Q18 40 16 24Q15 5 33 6Q52 5 52 23Q51 37 55 48Q33 58 14 49Z"/>':''}
+${style===4?'<circle cx="38" cy="9" r="8"/>':''}
+${style===7?'<circle cx="18" cy="16" r="9"/><circle cx="49" cy="15" r="9"/>':''}
+</g>
+<path fill="${shirt}" d="M5 62Q6 47 28 45H40Q61 47 63 62Q35 67 5 62Z"/>
+${i%4===2||i%6===1?'<path d="M12 52Q34 56 56 52M8 58Q34 62 60 58" stroke="'+(match?paper:blue)+'" stroke-width="3" fill="none"/>':''}
+<path fill="${skin}" d="M28 36V46Q34 55 40 46V36"/>
+<g transform="rotate(${x*4} 34 35)">
+<path fill="${skin}" d="M20 23C11 19 14 34 21 32C25 47 44 47 48 32C55 34 57 19 48 23Q48 9 34 9Q19 9 20 23Z"/>
+<path fill="${hair}" d="${bangs}"/>
+<g transform="translate(${x*1.6} 0)">
+<path d="M28 26v1M40 26v1" stroke-width="2.5"/><path d="M34 27l-1 4h2M31 35q3 ${i%4===0?1:4} 7 -1" fill="none"/>
+${glasses?'<g fill="none"><circle cx="27" cy="27" r="5.3"/><circle cx="41" cy="27" r="5.3"/><path d="M32 26h4"/></g>':''}
+</g></g></g></svg>`}
+$('faces').innerHTML=list(23,i=>portrait(i)).join('')
+function fill(el){el.style.setProperty('--fill',100*(el.value-el.min)/(el.max-el.min)+'%')}
+function slider(name,fn,max=80,min=2){
+$(name+'Slider').innerHTML=`<div class="range"><label class="row" for="${name}N">People in the room <output id="${name}Out"></output></label><input id="${name}N" type="range" min="${min}" max="${max}" value="23"></div>`
+const el=$(name+'N');el.oninput=()=>{fill(el);$(name+'Out').textContent=el.value;fn(+el.value)};el.oninput();return n=>{el.value=n;el.oninput()}}
+$('estimate').oninput=()=>{fill($('estimate'));$('guessed').textContent=$('estimate').value+'%'}
+$('estimate').oninput()
+$('reveal').onclick=()=>{
+$('truth').classList.add('show');$('answer').hidden=false;$('estimate').disabled=true
+const g=+$('estimate').value
+$('difference').textContent='You guessed '+g+'%. The actual chance is '+Math.abs(50.73-g).toFixed(2)+' percentage points '+(g>50.73?'lower.':'higher.')
+$('answer').scrollIntoView({block:'center'});$('reveal').textContent='See the answer ↓'}
+const days=[]
+for(let m=0;m<12;m++)for(let d=1;d<=new Date(2025,m+1,0).getDate();d++)days.push(new Date(2025,m,d).toLocaleDateString('en-US',{month:'short',day:'numeric'}))
+for(let id of ['dates','safe'])$(id).innerHTML=days.map((d,i)=>'<span class="day" style="'+(d.endsWith(' 1')?'grid-column:1':'')+'" title="'+d+'"></span>').join('')
+let birthdays=list(80,()=>Math.floor(Math.random()*365))
+function room(n){
+const group=birthdays.slice(0,n),who=days.map(()=>[])
+group.forEach((d,i)=>who[d].push(i+1))
+$('people').className=n>36?'dense':''
+$('people').innerHTML=group.map((d,i)=>'<button aria-label="Person '+(i+1)+', '+days[d]+'">'+portrait(i,who[d].length>1)+'</button>').join('')
+const info=d=>{document.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'));$('dates').children[d].classList.add('lit');who[d].forEach(j=>$('people').children[j-1].classList.add('lit'));$('dayInfo').textContent=days[d]+' · '+(who[d].length?(who[d].length>1?'People ':'Person ')+who[d].join(', '):'No birthdays')}
+;[...$('dates').children].forEach((e,d)=>{e.className='day '+(who[d].length>1?'shared':who[d].length?'used':'');e.onclick=e.onmouseenter=()=>info(d)})
+;[...$('people').children].forEach((e,i)=>e.onfocus=e.onclick=e.onmouseenter=()=>info(group[i]))
+let matches=who.filter(a=>a.length>1).length
+$('result').textContent=(matches?matches+' shared '+(matches===1?'date':'dates'):'No match this time')+'. '+(365-new Set(group).size)+' days are still empty.'
+$('dayInfo').textContent='Chance of at least one match with '+n+' people · '+pct(prob(n))
+$('add').disabled=n===80}
+const setRoom=slider('room',room)
+$('add').onclick=()=>setRoom(+$('roomN').value+1)
+$('shuffle').onclick=()=>{birthdays=list(80,()=>Math.floor(Math.random()*365));room(+$('roomN').value)}
+let mode=false,manual=false,anim
+function network(n,animate=false){
+cancelAnimationFrame(anim)
+const c=$('net').getContext('2d'),pts=list(n,i=>[550+483*Math.sin(i*2*Math.PI/n),550-483*Math.cos(i*2*Math.PI/n)]),total=n*(n-1)/2
+$('mine').setAttribute('aria-pressed',!mode);$('any').setAttribute('aria-pressed',mode)
+$('pairText').textContent=mode?'1 + 2 + … + '+(n-1)+' = '+fmt(total)+' pairs. Each line is a possible match.':'Only the lines touching you count. Everyone else could match without you.'
+$('odds').textContent=pct(mode?prob(n):1-(364/365)**(n-1))
+let start=performance.now()
+function draw(t){
+let f=animate&&!reduce?Math.min(1,(t-start)/950):1,limit=Math.round((mode?f:1-f)*(total-n+1))+n-1
+c.clearRect(0,0,1100,1100);let count=0
+for(let i=0;i<n;i++)for(let j=i+1;j<n&&count<limit;j++,count++){
+c.beginPath();c.moveTo(...pts[i]);c.lineTo(...pts[j]);c.strokeStyle=i?blue:red;c.globalAlpha=i?Math.min(.38,8/n):.73;c.lineWidth=i?1.8:2.6;c.stroke()}
+c.globalAlpha=1;pts.forEach(([x,y],i)=>{c.beginPath();c.arc(x,y,Math.min(32,1200/n),0,7);c.fillStyle=i?blue:red;c.fill();c.lineWidth=6;c.strokeStyle=paper;c.stroke()})
+$('connections').textContent=fmt(limit);if(f<1)anim=requestAnimationFrame(draw)}
+draw(start)}
+slider('pair',n=>network(n))
+if(!reduce){
+$('avatars').innerHTML=list(23,i=>portrait(i)).join('')
+;[...$('avatars').children].forEach((el,i)=>{el.style.left=(50+43.91*Math.sin(i*2*Math.PI/23))+'%';el.style.top=(50-43.91*Math.cos(i*2*Math.PI/23))+'%'})
+const introObserver=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){$('ring').classList.add('enter');introObserver.disconnect()}},{threshold:.48})
+introObserver.observe($('ring'))
+}
+function finishIntro(){$('avatars').hidden=true;$('ring').classList.remove('enter')}
+$('pairN').addEventListener('input',finishIntro)
+function switchMode(next){finishIntro();if(mode!==next){mode=next;network(+$('pairN').value,true)}}
+$('mine').onclick=()=>{manual=true;switchMode(false)};$('any').onclick=()=>{manual=true;switchMode(true)}
+function scrollUpdate(){
+let i=sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.45).length-1;i=Math.max(0,i)
+$('chapter').textContent='0'+(i+1)+' / 05';document.querySelectorAll('nav a').forEach((a,j)=>a.classList.toggle('on',i===j))
+const showAll=$('pairs').getBoundingClientRect().top<innerHeight*(innerWidth>800?-.19:.02)
+if(!manual&&i===2&&mode!==showAll)switchMode(showAll)}
+addEventListener('scroll',scrollUpdate,{passive:true});scrollUpdate()
+const setMath=slider('math',n=>{
+let q=prob(n),left=366-n
+;[...$('safe').children].forEach((e,i)=>e.className='day '+((i*137)%365<n-1?'used':'free'))
+$('available').textContent=(n-1)+' occupied days in gray · '+left+' available in blue'
+$('choices').textContent='Person '+n+' has '+left+' safe days out of 365. That’s a '+pct(left/365)+' chance of missing this time.'
+$('formula').textContent=(n<5?list(n,i=>(365-i)+'/365').join(' × '):'365/365 × 364/365 × … × '+left+'/365')+' = '+pct(1-q)+' all different. So 100% − '+pct(1-q)+' = '+pct(q)+'.'
+$('survive').style.width=(1-q)*100+'%';$('unique').textContent=pct(1-q);$('matched').textContent=pct(q)},80,1)
+let timer
+function stopMath(){clearInterval(timer);timer=null;$('play').textContent='▶ Add 23 people one by one'}
+$('mathN').addEventListener('input',stopMath)
+$('play').onclick=()=>{if(timer)return stopMath();let n=1;setMath(n);$('play').textContent='Pause';timer=setInterval(()=>{setMath(++n);if(n===23)stopMath()},360)}
+let batch,size=100
+function simulate(amount){
+cancelAnimationFrame(batch);size=amount
+let n=+$('simN').value,p=prob(n),seen=new Int32Array(365),done=0,hits=0,side=amount===100?10:100,per=amount/(side*side),step=500/side,ctx=$('rooms').getContext('2d'),g=$('graph').getContext('2d'),history=[]
+$('zoom').textContent=per===1?'One square per room':'One square per 100 rooms · more vermilion means more matches'
+$('expected').textContent=pct(p);ctx.fillStyle='#e7e4db';ctx.fillRect(0,0,500,500)
+for(const [i,id] of ['run','more','million'].entries())$(id).setAttribute('aria-pressed',amount===100**(i+1))
+function tick(){
+let end=Math.min(amount,done+amount/100)
+while(done<end){
+let block=0,k=done/per
+for(let r=0;r<per;r++){
+done++
+for(let j=0;j<n;j++){let d=Math.floor(Math.random()*365);if(seen[d]===done){block++;break}seen[d]=done}}
+hits+=block
+let x=k%side*step,y=Math.floor(k/side)*step,w=step-(side===10?4:0)
+ctx.fillStyle=blue;ctx.fillRect(x,y,w,w);ctx.fillStyle=red;ctx.fillRect(x,y,w,w*block/per)}
+history.push(hits/done)
+$('counts').textContent=fmt(hits)+' of '+fmt(done)+' rooms had a match.'
+$('observed').textContent=pct(hits/done)
+g.clearRect(0,0,900,220);g.beginPath();g.moveTo(0,210-200*p);g.lineTo(900,210-200*p);g.strokeStyle=ink;g.lineWidth=2;g.setLineDash([10,8]);g.stroke();g.setLineDash([]);g.beginPath();history.forEach((v,i)=>g.lineTo(i*9,210-200*v));g.strokeStyle=red;g.lineWidth=4;g.stroke()
+if(done<amount)batch=requestAnimationFrame(tick)}
+tick()}
+$('run').onclick=()=>simulate(100);$('more').onclick=()=>simulate(10000);$('million').onclick=()=>simulate(1000000)
+slider('sim',()=>simulate(size))
+function curve(n){
+const c=$('curve'),g=c.getContext('2d'),w=c.width=Math.round(c.clientWidth*2),h=c.height=Math.round(Math.max(260,c.clientWidth*.38)*2),l=92,r=w-48,x=i=>l+(i-1)/79*(r-l),y=p=>h-72-(h-156)*p
+g.font='25px sans-serif';g.textAlign='right'
+for(let j=0;j<=4;j++){g.fillStyle=ink;g.fillText(j*25+'%',l-14,y(j/4)+8);g.fillStyle='#d6d4cc';g.fillRect(l,y(j/4),r-l,2)}
+g.textAlign='center';g.fillStyle=ink;for(let i of [1,20,40,60,80])g.fillText(i,x(i),h-26)
+g.beginPath();for(let i=1;i<=80;i++)g.lineTo(x(i),y(prob(i)));g.lineWidth=6;g.strokeStyle=blue;g.stroke()
+let a=x(n),b=y(prob(n));g.fillStyle=red;g.fillRect(a,b,3,y(0)-b);g.beginPath();g.arc(a,b,12,0,2*Math.PI);g.fill();g.font='bold 32px Georgia';g.fillText(n+' people · '+pct(prob(n)),Math.min(w-166,Math.max(172,a)),b-30)
+$('curveOut').textContent=n+' · '+pct(prob(n))}
+const setCurve=slider('curve',curve,80,1)
+$('curve').onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons)setCurve(1+Math.round(79*(2*e.offsetX-92)/($('curve').width-140)))}
+$('curve').onclick=e=>setCurve(1+Math.round(79*(2*e.offsetX-92)/($('curve').width-140)))
+for(let n of [23,41,57]){let b=document.createElement('button');b.textContent=n+' people · '+pct(prob(n));b.onclick=()=>setCurve(n);$('milestones').append(b)}
+addEventListener('resize',()=>curve(+$('curveN').value))
+</script></body></html>
